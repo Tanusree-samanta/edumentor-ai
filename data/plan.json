@@ -1,0 +1,57 @@
+{
+  "subject": "geography",
+  "level": "10",
+  "verified": false,
+  "tasks": [
+    {
+      "day": 1,
+      "topic": "Physical geography of India",
+      "minutes": 60
+    },
+    {
+      "day": 1,
+      "topic": "Revise: Physical geography of India",
+      "minutes": 15
+    },
+    {
+      "day": 1,
+      "topic": "Indian climate zones",
+      "minutes": 45
+    },
+    {
+      "day": 1,
+      "topic": "Revise: Indian climate zones",
+      "minutes": 15
+    },
+    {
+      "day": 1,
+      "topic": "Major rivers and water resources",
+      "minutes": 30
+    },
+    {
+      "day": 1,
+      "topic": "Revise: Major rivers and water resources",
+      "minutes": 15
+    },
+    {
+      "day": 1,
+      "topic": "Economic geography of India",
+      "minutes": 60
+    },
+    {
+      "day": 1,
+      "topic": "Revise: Economic geography of India",
+      "minutes": 15
+    },
+    {
+      "day": 1,
+      "topic": "Cultural geography of India",
+      "minutes": 45
+    },
+    {
+      "day": 1,
+      "topic": "Revise: Cultural geography of India",
+      "minutes": 15
+    }
+  ]
+}
