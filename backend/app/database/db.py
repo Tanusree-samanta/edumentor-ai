@@ -21,7 +21,6 @@ class AssessmentResult(Base):
     mistakes: Mapped[list] = mapped_column(JSON)
 
 
-Base.metadata.create_all(engine)
 
 
 def save_result(result: dict):
