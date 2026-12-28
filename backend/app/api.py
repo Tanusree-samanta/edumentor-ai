@@ -93,3 +93,21 @@ from fastapi.responses import FileResponse
 @app.get("/app", include_in_schema=False)
 def web():
     return FileResponse("frontend/index.html")
+
+import base64
+import os
+import secrets
+
+from fastapi import Request
+from fastapi.responses import Response
+
+
+@app.middleware("http")
+async def require_password(request: Request, call_next):
+    password = os.getenv("APP_PASSWORD")
+    if password:
+        expected = "Basic " + base64.b64encode(f"tanu:{password}".encode()).decode()
+        given = request.headers.get("authorization", "")
+        if not secrets.compare_digest(given.encode(), expected.encode()):
+            return Response(status_code=401, headers={"WWW-Authenticate": "Basic"})
+    return await call_next(request)

@@ -1,3 +1,5 @@
+from agents.progress_agent import analyse
+from database.db import load_history
 import json
 import runpy
 from pathlib import Path
@@ -29,8 +31,7 @@ def choose():
     topics = list(dict.fromkeys(
         t.topic for t in read_plan().tasks if not t.topic.startswith("Revise:")
     ))
-    path = Path("data/progress.json")
-    report = json.loads(path.read_text()) if path.exists() else {}
+    report = analyse(load_history())
     return next_step(topics, report)
 
 
