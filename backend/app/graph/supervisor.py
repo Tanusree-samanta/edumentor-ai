@@ -10,7 +10,7 @@ from agents.assessment_agent import make_test, run_test
 from agents.lesson_agent import teach
 from agents.progress_agent import main as save_progress
 from schemas.plan import StudyPlan
-
+from database.db import save_result
 
 class State(TypedDict, total=False):
     turns: int
@@ -88,10 +88,7 @@ def assessment(state: State):
     topic = step["topic"]
     test = make_test(plan.level, plan.subject, f"{topic} ({step['difficulty']} difficulty)")
     result = run_test(topic, test)
-    path = Path("data/results.json")
-    history = json.loads(path.read_text()) if path.exists() else []
-    history.append(result.model_dump())
-    path.write_text(json.dumps(history, indent=2))
+    save_result(result.model_dump())
     return {"tested": True}
 
 

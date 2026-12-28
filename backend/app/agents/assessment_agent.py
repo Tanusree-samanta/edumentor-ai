@@ -7,6 +7,7 @@ from openai import OpenAI
 
 from schemas.assessment import Result, Test
 from schemas.plan import StudyPlan
+from database.db import save_result
 
 load_dotenv()
 
@@ -63,10 +64,7 @@ def main():
 
     result = run_test(topic, make_test(plan.level, plan.subject, topic))
 
-    path = Path("data/results.json")
-    history = json.loads(path.read_text()) if path.exists() else []
-    history.append(result.model_dump())
-    path.write_text(json.dumps(history, indent=2))
+    save_result(result.model_dump())
     print(f"\nScore: {result.score}/{result.total}. Saved.")
 
 

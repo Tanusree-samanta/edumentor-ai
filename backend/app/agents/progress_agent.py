@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-
+from database.db import load_history
 
 def analyse(history: list[dict]) -> dict:
     attempts = {}
@@ -24,9 +24,11 @@ def analyse(history: list[dict]) -> dict:
 
 
 def main():
+    history = load_history()
     path = Path("data/results.json")
     if not path.exists():
         raise SystemExit("No results yet. Run the assessment agent first.")
+    report = analyse(history)
 
     report = analyse(json.loads(path.read_text()))
     Path("data/progress.json").write_text(json.dumps(report, indent=2))
