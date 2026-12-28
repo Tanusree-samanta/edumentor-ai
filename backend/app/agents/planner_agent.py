@@ -1,11 +1,12 @@
 from pathlib import Path
+from backend.app.database.db import load_profile
 from tools.syllabus_input import get_request
 
 from agents.curriculum_agent import build_curriculum
 from schemas.plan import StudyPlan, Task
 from schemas.profile import StudentProfile
 
-profile = StudentProfile.model_validate_json(Path("data/profile.json").read_text())
+profile = StudentProfile.model_validate(load_profile())
 level = input("Class: ").strip()
 subject = input("Subject: ").strip()
 if not (level and subject):

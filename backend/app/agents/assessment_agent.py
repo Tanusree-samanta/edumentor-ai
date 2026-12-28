@@ -7,7 +7,7 @@ from openai import OpenAI
 
 from schemas.assessment import Result, Test
 from schemas.plan import StudyPlan
-from database.db import save_result
+from database.db import load_plan, save_result
 
 load_dotenv()
 
@@ -51,7 +51,7 @@ def run_test(topic: str, test: Test) -> Result:
 
 
 def main():
-    plan = StudyPlan.model_validate_json(Path("data/plan.json").read_text())
+    plan = StudyPlan.model_validate(load_plan())
     topics = list(dict.fromkeys(
         t.topic for t in plan.tasks if not t.topic.startswith("Revise:")
     ))

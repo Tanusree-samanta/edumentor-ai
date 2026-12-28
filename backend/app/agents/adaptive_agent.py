@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from backend.app.database.db import load_plan
 from schemas.plan import StudyPlan
 
 ACTIONS = {
@@ -23,7 +24,7 @@ def next_step(topics: list[str], report: dict) -> dict:
 
 
 def main():
-    plan = StudyPlan.model_validate_json(Path("data/plan.json").read_text())
+    plan = StudyPlan.model_validate(load_plan())
     path = Path("data/progress.json")
     report = json.loads(path.read_text()) if path.exists() else {}
 

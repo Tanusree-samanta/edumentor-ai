@@ -25,17 +25,15 @@ def analyse(history: list[dict]) -> dict:
 
 def main():
     history = load_history()
-    path = Path("data/results.json")
-    if not path.exists():
+    if not history:
         raise SystemExit("No results yet. Run the assessment agent first.")
-    report = analyse(history)
 
-    report = analyse(json.loads(path.read_text()))
+    report = analyse(history)
+    Path("data").mkdir(exist_ok=True)
     Path("data/progress.json").write_text(json.dumps(report, indent=2))
 
     for topic, info in sorted(report.items(), key=lambda item: item[1]["percent"]):
         print(f"{topic}: {info['percent']}% ({info['status']}, {info['attempts']} attempts)")
-
 
 if __name__ == "__main__":
     main()

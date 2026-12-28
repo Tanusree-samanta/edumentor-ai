@@ -4,6 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from backend.app.database.db import save_profile
 from schemas.profile import Quiz, StudentProfile
 
 load_dotenv()
@@ -50,6 +51,5 @@ profile = StudentProfile(
     name=name, level=level, subject=subject, goal=goal,
     daily_minutes=int(minutes), score=score, knowledge_level=knowledge,
 )
-Path("data").mkdir(exist_ok=True)
-Path("data/profile.json").write_text(profile.model_dump_json(indent=2))
+save_profile(profile.model_dump())
 print(f"\nScore: {score}/3. Starting level: {knowledge}. Profile saved.")

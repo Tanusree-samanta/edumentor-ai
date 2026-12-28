@@ -34,3 +34,34 @@ def load_history() -> list[dict]:
         rows = session.scalars(select(AssessmentResult).order_by(AssessmentResult.id))
         return [{"topic": r.topic, "score": r.score, "total": r.total,
                  "mistakes": r.mistakes} for r in rows]
+
+
+
+class ProfileRecord(Base):
+    __tablename__ = "student_profiles"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    data: Mapped[dict] = mapped_column(JSON)
+
+
+class PlanRecord(Base):
+    __tablename__ = "study_plans"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    data: Mapped[dict] = mapped_column(JSON)
+
+
+def _save(model, data: dict):
+    with Session(engine) as session:
+        session.add(model(data=data))
+        session.commit()
+
+
+def _latest(model):
+    with Session(engine) as session:
+        row = session.scalars(select(model).order_by(model.id.desc()).limit(1)).first()
+        return row.data if row else None
+
+
+def save_profile(data): _save(ProfileRecord, data)
+def load_profile(): return _latest(ProfileRecord)
+def save_plan(data): _save(PlanRecord, data)
+def load_plan(): return _latest(PlanRecord)
