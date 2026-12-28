@@ -86,3 +86,10 @@ def submit(test_id: str, body: Answers):
         "review": [{"question": q.question, "correct": q.answer, "explanation": q.explanation}
                    for q in wrong],
     }
+
+from fastapi.responses import FileResponse
+
+
+@app.get("/app", include_in_schema=False)
+def web():
+    return FileResponse("frontend/index.html")

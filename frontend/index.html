@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduMentor AI</title>
+<style>
+  body { font-family: system-ui; max-width: 640px; margin: auto; padding: 16px; line-height: 1.5 }
+  button { background: #4f46e5; color: white; border: 0; border-radius: 8px; padding: 10px 16px; margin: 4px }
+  label { display: block }
+</style>
+<h1>EduMentor AI</h1>
+<button onclick="run(progress)">Progress</button>
+<button onclick="run(lesson)">Lesson</button>
+<button onclick="run(test)">Test</button>
+<div id="out"></div>
+<script>
+const out = document.getElementById("out");
+
+function add(tag, text, parent = out) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+async function api(path, method = "GET", body) {
+  const res = await fetch(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body && JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "Request failed");
+  return res.json();
+}
+
+async function run(action) {
+  out.textContent = "Loading...";
+  try { await action(); }
+  catch (error) { out.textContent = error.message; }
+}
+
+async function progress() {
+  const data = await api("/progress");
+  out.textContent = "";
+  for (const [topic, info] of Object.entries(data))
+    add("p", `${topic}: ${info.percent}% (${info.status})`);
+}
+
+async function lesson() {
+  const data = await api("/lesson", "POST");
+  out.textContent = "";
+  add("h2", data.title);
+  add("p", data.explanation);
+  add("p", "Example: " + data.example);
+  add("p", "Think about: " + data.practice_question);
+}
+
+async function test() {
+  const data = await api("/test", "POST");
+  out.textContent = "";
+  data.questions.forEach((q, i) => {
+    add("h3", q.question);
+    q.options.forEach((option, j) => {
+      const label = add("label", "");
+      const input = add("input", "", label);
+      input.type = "radio";
+      input.name = "q" + i;
+      input.value = j;
+      label.append(" " + option);
+    });
+  });
+  add("button", "Submit").onclick = () => submit(data);
+}
+
+async function submit(data) {
+  const picked = data.questions.map((_, i) => document.querySelector(`input[name=q${i}]:checked`));
+  if (picked.includes(null)) return alert("Answer every question.");
+  const answers = picked.map(input => Number(input.value));
+  run(async () => {
+    const result = await api(`/test/${data.test_id}/submit`, "POST", { answers });
+    out.textContent = "";
+    add("h2", `Score: ${result.score}/${result.total}`);
+    result.review.forEach(r => add("p", `${r.question} — ${r.explanation}`));
+  });
+}
+</script>
