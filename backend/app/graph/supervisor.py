@@ -42,9 +42,9 @@ def supervisor(state: State):
 def route(state: State):
     if state["turns"] > 10:
         return END
-    if not Path("data/profile.json").exists():
+    if not load_profile():
         return "profile"
-    if not Path("data/plan.json").exists():
+    if not load_plan():
         return "planner"
     if not state.get("step"):
         return "adaptive"

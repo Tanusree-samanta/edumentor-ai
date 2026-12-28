@@ -11,7 +11,7 @@ from agents.progress_agent import analyse
 from graph.supervisor import choose, read_plan
 from schemas.assessment import Result
 from agents.progress_agent import main as save_progress
-from database.db import load_history, save_result
+from database.db import load_history, load_plan, save_result
 
 app = FastAPI(title="EduMentor AI")
 pending = {}  # tests waiting for answers (cleared on restart)
@@ -23,7 +23,7 @@ class Answers(BaseModel):
 
 
 def current_step():
-    if not Path("data/plan.json").exists():
+    if not load_plan():
         raise HTTPException(404, "Create a study plan first.")
     step = choose()
     if not step["topic"]:

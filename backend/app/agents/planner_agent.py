@@ -1,5 +1,5 @@
 from pathlib import Path
-from backend.app.database.db import load_profile
+from database.db import load_profile, save_plan
 from tools.syllabus_input import get_request
 
 from agents.curriculum_agent import build_curriculum
@@ -27,7 +27,7 @@ for topic in curriculum.topics:
             left -= used
 
 plan = StudyPlan(subject=profile.subject, level=profile.level, tasks=tasks)
-Path("data/plan.json").write_text(plan.model_dump_json(indent=2))
+save_plan(plan.model_dump())
 
 for task in plan.tasks:
     print(f"Day {task.day}: {task.topic} ({task.minutes} min)")

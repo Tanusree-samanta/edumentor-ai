@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from backend.app.database.db import save_profile
+from database.db import save_profile
 from schemas.profile import Quiz, StudentProfile
 
 load_dotenv()
