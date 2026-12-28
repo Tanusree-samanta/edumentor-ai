@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from schemas.lesson import Lesson
+from agents.memory_agent import past_mistakes
 
 load_dotenv()
 
@@ -19,6 +20,14 @@ def teach(level: str, subject: str, topic: str, difficulty: str) -> Lesson:
         "Reply only in JSON with string fields: "
         "title, explanation, example, practice_question."
     )
+    mistakes = past_mistakes(topic)
+    if mistakes:
+        prompt += (
+            " The student got these questions wrong before, so explain "
+            "the ideas behind them: " + "; ".join(mistakes)
+        )
+        print(f"[memory] using {len(mistakes)} past mistakes")
+
     reply = client.chat.completions.create(
         model=os.getenv("LLM_MODEL", "openai/gpt-oss-20b"),
         messages=[{"role": "user", "content": prompt}],
