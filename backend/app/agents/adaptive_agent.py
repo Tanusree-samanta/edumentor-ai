@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
-
-from backend.app.database.db import load_plan
+from database.db import load_plan
 from schemas.plan import StudyPlan
 
 ACTIONS = {
