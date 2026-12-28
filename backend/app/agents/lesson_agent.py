@@ -23,9 +23,9 @@ def teach(level: str, subject: str, topic: str, difficulty: str) -> Lesson:
     mistakes = past_mistakes(topic)
     if mistakes:
         prompt += (
-            " The student got these questions wrong before, so explain "
-            "the ideas behind them: " + "; ".join(mistakes)
-        )
+        " Keep the explanation short and include only facts you are sure of. "
+        "practice_question must be one open question, with no options or answer."
+    )
         print(f"[memory] using {len(mistakes)} past mistakes")
 
     reply = client.chat.completions.create(
