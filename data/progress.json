@@ -3,5 +3,10 @@
     "percent": 40,
     "status": "weak",
     "attempts": 1
+  },
+  "Physical geography of India": {
+    "percent": 60,
+    "status": "developing",
+    "attempts": 1
   }
 }

@@ -8,5 +8,14 @@
       "Which of these climates is NOT present in India?",
       "The 'rain shadow' effect on the eastern side of the Western Ghats creates what type of climate?"
     ]
+  },
+  {
+    "topic": "Physical geography of India",
+    "score": 3,
+    "total": 5,
+    "mistakes": [
+      "Which of the following is NOT a Himalayan river?",
+      "Which of the following is a characteristic of the Western Ghats?"
+    ]
   }
 ]
