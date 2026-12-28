@@ -17,7 +17,8 @@ Python, LangGraph, Groq, Pydantic, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Chr
 ```bash
 cp .env.example .env   # then add your Groq API key
 docker compose up --build -d
-docker compose exec api python -m graph.supervisor
+Web app: http://127.0.0.1:8001/app
+API docs: http://127.0.0.1:8001/docs
 ```
 API docs: http://127.0.0.1:8001/docs
 
@@ -41,4 +42,4 @@ Add your measured results here.
 - AI-made topics, lessons and answer keys may be wrong
 - Official syllabus coverage is not verified
 - Scanned PDFs are not supported
-- No web frontend yet
+- Basic web page for progress, lessons and tests only
