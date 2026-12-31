@@ -12,6 +12,7 @@ from graph.supervisor import choose, read_plan
 from schemas.assessment import Result
 from agents.progress_agent import main as save_progress
 from database.db import load_history, load_plan, save_result
+from fastapi.responses import RedirectResponse
 
 app = FastAPI(title="EduMentor AI")
 pending = {}  # tests waiting for answers (cleared on restart)
@@ -111,3 +112,10 @@ async def require_password(request: Request, call_next):
         if not secrets.compare_digest(given.encode(), expected.encode()):
             return Response(status_code=401, headers={"WWW-Authenticate": "Basic"})
     return await call_next(request)
+
+
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/app")
